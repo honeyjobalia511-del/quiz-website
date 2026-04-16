@@ -1,0 +1,234 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.qwrap { padding: 1rem 0; font-family: var(--font-sans); }
+.prog-bg { background: var(--color-background-secondary); border-radius: 99px; height: 5px; margin-bottom: 1.25rem; }
+.prog-fill { background: #185FA5; height: 5px; border-radius: 99px; transition: width 0.4s; }
+.meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+.tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 12px; border-radius: 99px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+.t1 { background:#E6F1FB; color:#0C447C; }
+.t2 { background:#EAF3DE; color:#27500A; }
+.t3 { background:#EEEDFE; color:#3C3489; }
+.t4 { background:#FAEEDA; color:#633806; }
+.t5 { background:#E1F5EE; color:#085041; }
+.t6 { background:#FBEAF0; color:#72243E; }
+.t7 { background:#F1EFE8; color:#444441; }
+.qtext { font-size: 15px; font-weight: 500; color: var(--color-text-primary); line-height: 1.55; margin-bottom: 1.1rem; }
+.opt { display: block; width: 100%; text-align: left; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; margin-bottom: 8px; font-size: 14px; color: var(--color-text-primary); cursor: pointer; font-family: inherit; transition: background 0.12s; line-height: 1.45; }
+.opt:hover:not(:disabled) { background: var(--color-background-tertiary); }
+.opt.correct { background: #EAF3DE; border-color: #639922; color: #27500A; }
+.opt.wrong   { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+.opt.reveal  { background: #EAF3DE; border-color: #639922; color: #27500A; opacity: 0.7; }
+.fb { font-size: 13px; border-radius: var(--border-radius-md); padding: 10px 14px; margin: 8px 0 12px; line-height: 1.55; }
+.fb.correct { background: #EAF3DE; color: #27500A; }
+.fb.wrong   { background: #FCEBEB; color: #501313; }
+.nxt { background: var(--color-text-primary); color: var(--color-background-primary); border: none; border-radius: var(--border-radius-md); padding: 10px 22px; font-size: 14px; font-family: inherit; font-weight: 500; cursor: pointer; margin-top: 2px; }
+.score-wrap { text-align: center; padding: 2rem 1rem; }
+.score-big { font-size: 52px; font-weight: 500; color: #185FA5; line-height: 1; }
+.score-sub { font-size: 14px; color: var(--color-text-secondary); margin: 6px 0 1.5rem; }
+.score-msg { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1.5rem; }
+.restart { background: var(--color-text-primary); color: var(--color-background-primary); border: none; border-radius: var(--border-radius-md); padding: 10px 26px; font-size: 14px; font-family: inherit; font-weight: 500; cursor: pointer; }
+</style>
+
+<div class="qwrap">
+  <h2 class="sr-only">Quiz on Foreign Trade of India — Chapter 10</h2>
+  <div id="qa"></div>
+</div>
+
+<script>
+const qs = [
+  {
+    tag:"t1", label:"Introduction",
+    q:"Before 1947, India's pattern of foreign trade was typically:",
+    opts:["Industrial and export-driven","Colonial — supplier of raw materials and importer of manufactured goods","Self-sufficient with no foreign trade","Focused only on trade with Asian countries"],
+    ans:1,
+    exp:"Before 1947, India's foreign trade was typically colonial. India was a supplier of raw materials to industrialized nations, particularly England, and an importer of manufactured goods."
+  },
+  {
+    tag:"t7", label:"Internal trade",
+    q:"Buying and selling of goods and services within the boundaries of a nation is called:",
+    opts:["Foreign trade","International trade","Internal or domestic trade","Entrepot trade"],
+    ans:2,
+    exp:"Buying and selling of goods and services within the boundaries of a nation is referred to as Internal Trade, Domestic Trade, or Home Trade."
+  },
+  {
+    tag:"t7", label:"Foreign trade definition",
+    q:"According to Wasserman and Hultman, international trade consists of transactions between:",
+    opts:["Citizens of the same country","Residents of different countries","Only governments of different nations","Only multinational companies"],
+    ans:1,
+    exp:"According to Wasserman and Hultman, 'International Trade consists of transaction between residents of different countries.'"
+  },
+  {
+    tag:"t2", label:"Types of trade",
+    q:"India imports petroleum from Iraq, Kuwait, and Saudi Arabia. This is an example of which type of trade?",
+    opts:["Export trade","Entrepot trade","Import trade","Internal trade"],
+    ans:2,
+    exp:"Import trade refers to purchase of goods and services by one country from another country. India importing petroleum from Iraq, Kuwait, Saudi Arabia is a classic example of import trade."
+  },
+  {
+    tag:"t2", label:"Types of trade",
+    q:"India exports tea, rice, and jute to China, Hong Kong, and Singapore. This is an example of:",
+    opts:["Import trade","Entrepot trade","Internal trade","Export trade"],
+    ans:3,
+    exp:"Export trade refers to the sale of goods by one country to another country. India exporting tea, rice, and jute to China, Hong Kong, Singapore is an example of export trade."
+  },
+  {
+    tag:"t3", label:"Entrepot trade",
+    q:"Japan imports raw materials from England and Germany, processes them into electronic goods, and sells them worldwide. This is an example of:",
+    opts:["Import trade","Export trade","Entrepot trade","Bilateral trade"],
+    ans:2,
+    exp:"Entrepot trade involves purchasing goods from one country, processing them, and then selling to another country. Japan's import-process-re-export model is the textbook example of entrepot trade."
+  },
+  {
+    tag:"t4", label:"Role of foreign trade",
+    q:"In 1990-91, the share of India's foreign trade in gross national income was 17.55%. By 2016-17 it had risen to:",
+    opts:["25%","35.5%","48.8%","60%"],
+    ans:2,
+    exp:"The share of India's foreign trade (import-export) in gross national income increased from 17.55% in 1990-91 to 25% during 2006-07 and further to 48.8% during 2016-17."
+  },
+  {
+    tag:"t5", label:"Composition of exports",
+    q:"Before Independence, India mainly exported which type of products?",
+    opts:[
+      "Manufactured goods like electronics and machinery",
+      "Primary products like jute, cotton, tea, oil-seeds, leather, and foodgrains",
+      "Software and IT services",
+      "Automobiles and auto components"
+    ],
+    ans:1,
+    exp:"Prior to Independence, India used to export primary products like jute, cotton, tea, oil-seeds, leather, foodgrains, cashew nuts, and mineral products."
+  },
+  {
+    tag:"t5", label:"Composition of exports",
+    q:"After Independence, which items came to occupy a prime place in India's exports?",
+    opts:[
+      "Coal and iron ore",
+      "Agricultural goods only",
+      "Readymade garments, gems and jewellery, electronic goods, and computer hardware and software",
+      "Crude petroleum and natural gas"
+    ],
+    ans:2,
+    exp:"With the passage of time, manufactured items like readymade garments, gems and jewellery, electronic goods, especially computer hardware and software came to occupy a prime place in India's exports."
+  },
+  {
+    tag:"t6", label:"Composition of imports",
+    q:"After Independence, India shifted from importing consumer goods to mainly importing:",
+    opts:[
+      "Food items and agricultural products",
+      "Capital goods like high-tech machinery, chemicals, fertilizers, and steel",
+      "Luxury items and electronics",
+      "Textiles and garments"
+    ],
+    ans:1,
+    exp:"Prior to independence, India imported consumer goods like medicines, cloth, motor vehicles, electrical goods etc. After independence, apart from petrol and petroleum, India is now importing mainly capital goods like high-tech machinery, chemicals, fertilizers, steel etc."
+  },
+  {
+    tag:"t7", label:"Oceanic trade",
+    q:"What share of India's trade is conducted by sea (oceanic trade)?",
+    opts:["Around 48%","Around 58%","Around 68%","Around 78%"],
+    ans:2,
+    exp:"Most of India's trade is by sea. The share of India's oceanic trade is around 68%."
+  },
+  {
+    tag:"t7", label:"New ports",
+    q:"Which new ports were developed by India to reduce the burden on existing ports like Mumbai, Kolkata, and Chennai?",
+    opts:[
+      "Surat, Mangalore, and Goa",
+      "Kandla, Cochin, Vishakhapatnam, and Nhava Sheva",
+      "Pondicherry, Tuticorin, and Calicut",
+      "Jamnagar, Haldia, and Paradip"
+    ],
+    ans:1,
+    exp:"India developed new ports at Kandla, Cochin, Vishakhapatnam, Nhava Sheva etc. to reduce the burden on the existing ports of Mumbai, Kolkata and Chennai."
+  },
+  {
+    tag:"t4", label:"Role of foreign trade",
+    q:"Which of the following is NOT listed as a role of foreign trade in the chapter?",
+    opts:[
+      "Earning foreign exchange",
+      "Encouraging investment",
+      "Reducing population growth",
+      "Stability in price level"
+    ],
+    ans:2,
+    exp:"The roles of foreign trade listed in the chapter are: earning foreign exchange, encouraging investment, division of labour and specialization, optimum allocation of resources, stability in price level, availability of multiple choices, and earning goodwill. Reducing population growth is not a role of foreign trade."
+  },
+  {
+    tag:"t1", label:"Introduction",
+    q:"Why did indigenous handicrafts suffer in pre-independence India?",
+    opts:[
+      "Lack of raw materials in India",
+      "India's dependence on foreign trade as a colonial supplier did not permit industrialization at home",
+      "Indian craftsmen were not skilled enough",
+      "There was no demand for Indian handicrafts abroad"
+    ],
+    ans:1,
+    exp:"India's dependence on foreign trade did not permit industrialization at home. As a result, the indigenous handicrafts suffered a severe blow during the colonial period."
+  },
+  {
+    tag:"t5", label:"Composition of trade",
+    q:"The volume and value of India's foreign trade since 1990-91 has:",
+    opts:[
+      "Declined due to competition",
+      "Remained the same",
+      "Gone up — India now exports and imports goods several times more in value and volume",
+      "Shifted entirely to services"
+    ],
+    ans:2,
+    exp:"Since 1990-91, the volume and value of India's foreign trade has gone up. India now exports and imports goods which are several times more in value and volume."
+  }
+];
+
+let cur=0, score=0, done=false;
+
+function render(){
+  const area=document.getElementById("qa");
+  if(cur>=qs.length){renderScore(area);return;}
+  const q=qs[cur];
+  const pct=Math.round((cur/qs.length)*100);
+  area.innerHTML=`
+    <div class="prog-bg"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div class="meta"><span>Question ${cur+1} of ${qs.length}</span><span>Score: ${score}</span></div>
+    <div class="card">
+      <span class="tag ${q.tag}">${q.label}</span>
+      <p class="qtext">${q.q}</p>
+      <div id="opts">${q.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+      <div id="fb"></div>
+      <div id="nxt"></div>
+    </div>`;
+  done=false;
+}
+
+function pick(i){
+  if(done)return;
+  done=true;
+  const q=qs[cur];
+  q.opts.forEach((_,idx)=>{
+    const b=document.getElementById("o"+idx);
+    b.disabled=true;
+    if(idx===q.ans)b.classList.add(i===q.ans?"correct":"reveal");
+    else if(idx===i)b.classList.add("wrong");
+  });
+  if(i===q.ans)score++;
+  document.getElementById("fb").innerHTML=`<div class="fb ${i===q.ans?'correct':'wrong'}">${i===q.ans?'✓ Correct!':'✗ Not quite.'} ${q.exp}</div>`;
+  document.getElementById("nxt").innerHTML=`<button class="nxt" onclick="next()">${cur+1<qs.length?"Next →":"See results →"}</button>`;
+}
+
+function next(){cur++;render();}
+
+function renderScore(area){
+  const pct=Math.round(score/qs.length*100);
+  const msg=pct>=80?"Excellent work!":pct>=50?"Good effort!":"Keep revising!";
+  area.innerHTML=`
+    <div class="card score-wrap">
+      <div class="score-big">${score}/${qs.length}</div>
+      <div class="score-sub">${pct}% correct · Foreign Trade of India</div>
+      <div class="score-msg">${msg}</div>
+      <button class="restart" onclick="restart()">Restart quiz</button>
+    </div>`;
+}
+
+function restart(){cur=0;score=0;render();}
+render();
+</script>
